@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from "react"
+import { useFadeIn } from "../hooks/useFadeIn"
 
 const DURATIONS = { focus: 25 * 60, break: 5 * 60 }
 
 export default function PomodoroTimer() {
+  const ref = useFadeIn(0)
   const [mode, setMode] = useState("focus")
   const [seconds, setSeconds] = useState(DURATIONS.focus)
   const [running, setRunning] = useState(false)
@@ -36,7 +38,7 @@ export default function PomodoroTimer() {
   const secs = (seconds % 60).toString().padStart(2, "0")
 
   return (
-    <div className="card pomodoro-card">
+    <div className="card pomodoro-card fade-in" ref={ref}>
       <p className="card-label">Time to lock in! · Pomodoro timer</p>
       <p className="pomodoro-mode">{mode === "focus" ? "Focus time" : "Break time"}</p>
       <p className="pomodoro-time">{mins}:{secs}</p>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import { getTravelEstimate, recordStudySpotVisit, getBestGeocodeResult } from "../utils"
+import { useFadeIn } from "../hooks/useFadeIn"
 
 async function getSpotLocation(spot) {
   const res = await fetch(`https://cse2004.com/api/geocode?address=${encodeURIComponent(spot.address)}`)
@@ -9,6 +10,7 @@ async function getSpotLocation(spot) {
 }
 
 export default function SpotCard({ spot, coords }) {
+  const ref = useFadeIn(150)
   const [spotLocation, setSpotLocation] = useState(null)
   const [visitCount] = useState(() => recordStudySpotVisit(spot))
 
@@ -24,7 +26,7 @@ export default function SpotCard({ spot, coords }) {
   const mapsHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery)
 
   return (
-    <div className="card spot-card">
+    <div className="card spot-card fade-in" ref={ref}>
       <p className="card-label">Best spot for you</p>
       <h3 className="spot-name">{spot.name}</h3>
       <p>{spot.description}</p>

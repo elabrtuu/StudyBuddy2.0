@@ -1,6 +1,8 @@
 import { useState } from "react"
+import { useFadeIn } from "../hooks/useFadeIn"
 
 export default function TaskChecklist() {
+  const ref = useFadeIn(0)
   const [input, setInput] = useState("")
   const [items, setItems] = useState([])
 
@@ -18,7 +20,7 @@ export default function TaskChecklist() {
   }
 
   return (
-    <div className="card checklist-card">
+    <div className="card checklist-card fade-in" ref={ref}>
       <p className="card-label">What do you want to accomplish today?</p>
       <form className="checklist-form" onSubmit={addItem}>
         <input

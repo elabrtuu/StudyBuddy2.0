@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 
 async function fetchPlaylist(vibe, noise, weatherDescription) {
   const prompt = `You are a music curator for a college student about to study.
@@ -29,28 +29,39 @@ Reply ONLY with a JSON array, no explanation, no markdown, like this:
 }
 
 export default function PlaylistCard({ vibe, noise, weatherDescription }) {
+  const ref = useRef(null)
   const [songs, setSongs] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
   useEffect(() => {
+    if (!loading && ref.current) {
+      setTimeout(() => ref.current?.classList.add("visible"), 50)
+    }
+  }, [loading])
+
+  // fetch playlist
+  useEffect(() => {
     setLoading(true)
     setError(false)
     fetchPlaylist(vibe, noise, weatherDescription)
-      .then(data => {
+        .then(data => {
         setSongs(data)
         setLoading(false)
-      })
-      .catch(() => {
+        })
+        .catch(() => {
         setError(true)
         setLoading(false)
-      })
-  }, [vibe, noise, weatherDescription])
+        })
+    }, [vibe, noise, weatherDescription])
 
   if (loading) return (
     <div className="card playlist-card">
-      <p className="card-label">Your study playlist</p>
-      <p className="loading">Finding the perfect songs for you…</p>
+        <p className="card-label">Your study playlist</p>
+        <div className="loading">
+            <div className="spinner"></div>
+            <p>Finding the perfect songs for you…</p>
+        </div>
     </div>
   )
 
@@ -62,7 +73,7 @@ export default function PlaylistCard({ vibe, noise, weatherDescription }) {
   )
 
   return (
-    <div className="card playlist-card">
+    <div className="card playlist-card fade-in" ref={ref}>
       <p className="card-label">Your study playlist</p>
       <ul className="playlist-items">
         {songs.map((song, i) => {
