@@ -1,0 +1,122 @@
+export const spots = [
+    {
+      name: "Olin Library",
+      description: "The classic study spot. Quiet floors up top, group-friendly floors below. Plenty of natural light and outlets throughout.",
+      noise: "silent",
+      outdoor: false,
+      outlets: true,
+      group: false,
+      hours: "Open until midnight most nights",
+      openHour: 7,
+      closeHour: 24,
+      address: "Olin Library, Washington University in St. Louis, St. Louis, MO"
+    },
+    {
+      name: "Whispers Cafe (Olin)",
+      description: "A cozy cafe tucked inside Olin. Great for a lively atmosphere with coffee nearby. Gets busy between classes.",
+      noise: "lively",
+      outdoor: false,
+      outlets: true,
+      group: true,
+      hours: "Open until 8pm",
+      openHour: 8,
+      closeHour: 20,
+      address: "Whispers Cafe, Olin Library, Washington University in St. Louis, St. Louis, MO"
+    },
+    {
+      name: "Tisch Park",
+      description: "A beautiful open lawn great for reading or light studying on a nice day. Best when the weather is warm and sunny.",
+      noise: "moderate",
+      outdoor: true,
+      outlets: false,
+      group: false,
+      hours: "Open during daylight hours",
+      openHour: 7,
+      closeHour: 20,
+      address: "Tisch Park, Washington University in St. Louis, St. Louis, MO"
+    },
+    {
+      name: "Lopata Hall",
+      description: "Engineering and science students flock here. Lots of table space, collaborative energy, and outlets at most seats.",
+      noise: "moderate",
+      outdoor: false,
+      outlets: true,
+      group: true,
+      hours: "Open until 10pm",
+      openHour: 7,
+      closeHour: 22,
+      address: "Lopata Hall, Washington University in St. Louis, St. Louis, MO"
+    },
+    {
+      name: "Sumers Welcome Center",
+      description: "Modern, bright, and usually uncrowded. A hidden gem for solo work with a calm atmosphere.",
+      noise: "silent",
+      outdoor: false,
+      outlets: true,
+      group: false,
+      hours: "Open until 6pm",
+      openHour: 8,
+      closeHour: 18,
+      address: "Sumers Welcome Center, Washington University in St. Louis, St. Louis, MO"
+    },
+    {
+      name: "Brookings Quad",
+      description: "The iconic heart of campus. Perfect for studying outside when the weather is nice. Bring a blanket.",
+      noise: "moderate",
+      outdoor: true,
+      outlets: false,
+      group: false,
+      hours: "Open during daylight hours",
+      openHour: 7,
+      closeHour: 20,
+      address: "Brookings Quadrangle, Washington University in St. Louis, St. Louis, MO"
+    },
+    {
+      name: "Earth & Planetary Sciences Library",
+      description: "Small, quiet, and rarely crowded. Great for deep focus work without distractions.",
+      noise: "silent",
+      outdoor: false,
+      outlets: true,
+      group: false,
+      hours: "Open until 5pm weekdays",
+      openHour: 8,
+      closeHour: 17,
+      address: "Earth and Planetary Sciences Library, Washington University in St. Louis, St. Louis, MO"
+    },
+    {
+      name: "The Village",
+      description: "Lively and social. Good for group work or if you want background noise and easy access to food.",
+      noise: "lively",
+      outdoor: false,
+      outlets: true,
+      group: true,
+      hours: "Open 24 hours",
+      openHour: 0,
+      closeHour: 24,
+      address: "The Village, Washington University in St. Louis, St. Louis, MO"
+    },
+    {
+      name: "Simon Library",
+      description: "The best hidden gem on campus. Quiet, spacious, and often overlooked. A perfect spot for focused study sessions.",
+      noise: "silent",
+      outdoor: false,
+      outlets: true,
+      group: false,
+      hours: "Open until 6pm",
+      openHour: 8,
+      closeHour: 18,
+      address: "Simon Hall, St. Louis, MO 63105"
+    },
+    {
+      name: "Anheuser-Busch Hall (Law School)",
+      description: "Sit down in the grand room and enjoy the quiet beauty of the architecture around. Depending on the time of day, you may have the whole place to yourself.",
+      noise: "moderate",
+      outdoor: false,
+      outlets: false,
+      group: false,
+      hours: "Open 12:30pm onwards",
+      openHour: 12.5,
+      closeHour: 24,
+      address: "Anheuser-Busch Hall, Washington University School of Law, St. Louis, MO"
+    }
+];
