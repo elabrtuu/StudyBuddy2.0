@@ -1,11 +1,11 @@
 import { useState } from "react"
 
 export const vibeOptions = [
-  { value: "lofi", label: "🎵 Lo-fi" },
-  { value: "chill", label: "🌿 Chill" },
-  { value: "focused", label: "🧠 Focused" },
-  { value: "energized", label: "⚡ Energized" },
-  { value: "acoustic", label: "🎸 Acoustic" }
+  { value: "lofi", label: " Lo-fi" },
+  { value: "chill", label: " Chill" },
+  { value: "focused", label: " Focused" },
+  { value: "energized", label: " Energized" },
+  { value: "acoustic", label: " Acoustic" }
 ]
 
 export default function PreferencesForm({ onSubmit }) {
@@ -78,7 +78,7 @@ export default function PreferencesForm({ onSubmit }) {
         </fieldset>
 
         <fieldset>
-            <legend>Vibe</legend>
+            <legend>What music vibes are we feeling?</legend>
             <div className="radio-group">
                 {vibeOptions.map(option => (
                 <label key={option.value} className="radio-label">

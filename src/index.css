@@ -16,13 +16,36 @@ input, button {
 
 /* body */
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
-            Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    background-color: #a1c8a4;
-    color: #222;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  /* font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+            Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
+    background-color: transparent;
+    color: #fff;
     max-width: 1100px;
     margin: 0 auto;
     padding: 2rem;
+    position: relative;
+    z-index: 0;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url('./assets/washupic.png');
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px);
+    transform: scale(1.08);
+    z-index: -2;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.35);
+    z-index: -1;
 }
 
 h1 {
@@ -31,7 +54,7 @@ h1 {
 }
 
 p.tagline {
-    color: #666;
+    color: rgba(255, 255, 255, 0.75);
     margin-bottom: 2rem;
 }
 
@@ -43,12 +66,15 @@ p.tagline {
 }
 
 .sidebar {
-    background-color: #fff;
-    border: 1px solid #ddd;
+    background-color: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 8px;
     padding: 1rem;
     position: sticky;
     top: 1rem;
+    color: #fff;
 }
 
 .sidebar h2 {
@@ -57,15 +83,15 @@ p.tagline {
 
 .sidebar-help,
 .drop-help {
-    color: #666;
+    color: rgba(255, 255, 255, 0.65);
     font-size: 0.9rem;
 }
 
 .tool-tile {
-    background-color: #e8f0eb;
-    border: 1px solid #c8d8ce;
+    background-color: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 8px;
-    color: #2d6a4f;
+    color: #fff;
     cursor: grab;
     font-weight: bold;
     margin-top: 1rem;
@@ -83,11 +109,14 @@ p.tagline {
 
 /* cards */
 .card {
-    background-color: #fff;
-    border: 1px solid #ddd;
+    background-color: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 8px;
     padding: 1.5rem;
     margin-bottom: 1rem;
+    color: #fff;
 }
 
 h2 {
@@ -149,7 +178,7 @@ legend {
 .button-link {
     background: none;
     border: none;
-    color: #2d6a4f;
+    color: rgba(255, 255, 255, 0.8);
     cursor: pointer;
     font-size: 0.9rem;
     margin-top: 0.75rem;
@@ -169,21 +198,21 @@ legend {
 /* loading */
 .loading {
     text-align: center;
-    color: #666;
+    color: rgba(255, 255, 255, 0.7);
     padding: 1rem;
 }
 
 /* results */
 .results-heading {
     font-size: 1rem;
-    color: #666;
+    color: rgba(255, 255, 255, 0.75);
     margin-bottom: 0.75rem;
 }
- 
+
 .card-label {
     font-size: 0.8rem;
     text-transform: uppercase;
-    color: #888;
+    color: rgba(255, 255, 255, 0.6);
     margin-bottom: 0.5rem;
 }
 
@@ -198,7 +227,7 @@ legend {
 .spot-name {
     font-size: 1.4rem;
     font-weight: bold;
-    color: #2d6a4f;
+    color: #fff;
     margin-bottom: 0.5rem;
 }
  
@@ -210,11 +239,12 @@ legend {
 }
  
 .tag {
-    background-color: #e8f0eb;
-    color: #2d6a4f;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
     padding: 0.2rem 0.6rem;
     border-radius: 99px;
     font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .spot-distance,
@@ -222,7 +252,7 @@ legend {
 .spot-visit-count,
 .spot-hours {
     font-size: 0.85rem;
-    color: #888;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .spot-distance,
@@ -237,14 +267,15 @@ legend {
 }
 
 .spot-map-link {
-    color: #2d6a4f;
+    color: rgba(255, 255, 255, 0.85);
     display: inline-block;
     font-size: 0.9rem;
     margin-top: 0.75rem;
+    text-decoration: underline;
 }
 
 .quote-card {
-    border-left: 4px solid #2d6a4f;
+    border-left: 4px solid rgba(255, 255, 255, 0.5);
 }
 
 .quote-text {
@@ -254,7 +285,7 @@ legend {
 
 .quote-author {
     font-size: 0.85rem;
-    color: #666;
+    color: rgba(255, 255, 255, 0.65);
 }
 
 .pomodoro-card {
@@ -262,12 +293,12 @@ legend {
 }
 
 .pomodoro-mode {
-    color: #666;
+    color: rgba(255, 255, 255, 0.65);
     margin-bottom: 0.4rem;
 }
 
 .pomodoro-time {
-    color: #2d6a4f;
+    color: #fff;
     font-size: 2.2rem;
     font-weight: bold;
     margin-bottom: 1rem;
@@ -286,11 +317,17 @@ legend {
 }
 
 .checklist-form input {
-    border: 1px solid #c8d8ce;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 6px;
+    color: #fff;
     min-width: 0;
     padding: 0.45rem;
     width: 100%;
+}
+
+.checklist-form input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
 }
 
 .checklist-items {
@@ -306,22 +343,22 @@ legend {
 }
 
 .checklist-items input:checked + span {
-    color: #666;
+    color: rgba(255, 255, 255, 0.45);
     text-decoration: line-through;
 }
 
 .feature-drop-zone {
-    background-color: #f3f7f48c;
-    border: 2px dashed #2d6a4f;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 2px dashed rgba(255, 255, 255, 0.45);
     text-align: center;
 }
 
 .feature-drop-zone.drag-over {
-    background-color: #e8f0eb;
+    background-color: rgba(255, 255, 255, 0.18);
 }
 
 #feature-drop-message {
-    color: #2d6a4f;
+    color: #fff;
     font-size: 1.2rem;
     font-weight: bold;
     margin-bottom: 0.4rem;
@@ -333,7 +370,7 @@ legend {
 
 .site-footer {
     text-align: center;
-    color: #999;
+    color: rgba(255, 255, 255, 0.5);
     font-size: 0.8rem;
     margin-top: 2rem;
 }
@@ -377,7 +414,7 @@ legend {
   align-items: center;
   gap: 0.75rem;
   padding: 0.6rem 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .playlist-item:last-child {
@@ -385,7 +422,7 @@ legend {
 }
 
 .playlist-number {
-  color: #888;
+  color: rgba(255, 255, 255, 0.5);
   font-size: 0.85rem;
   width: 1rem;
   text-align: center;
@@ -404,28 +441,29 @@ legend {
 
 .playlist-artist {
   font-size: 0.8rem;
-  color: #888;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .playlist-link {
-  color: #2d6a4f;
+  color: #fff;
   font-size: 1rem;
   text-decoration: none;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
-  background-color: #e8f0eb;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .playlist-link:hover {
-  background-color: #c8d8ce;
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 /* loading spinner animation */
 .spinner {
   width: 36px;
   height: 36px;
-  border: 4px solid #e8f0eb;
-  border-top-color: #2d6a4f;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: rgba(255, 255, 255, 0.85);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 0.75rem;
@@ -437,7 +475,7 @@ legend {
 
 .loading {
   text-align: center;
-  color: #666;
+  color: rgba(255, 255, 255, 0.7);
   padding: 1.5rem;
 }
 
